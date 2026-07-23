@@ -1,0 +1,59 @@
+.player-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 2rem;
+  min-width: 280px;
+  max-width: 340px;
+
+  &__photo-wrap {
+    margin-bottom: 1rem;
+  }
+
+  &__photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+    display: block;
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    text-align: center;
+  }
+
+  &__stats {
+    width: 100%;
+    margin: 0;
+  }
+
+  &__stat-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #e0e0e0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__label {
+    color: #525252;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  &__value {
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: right;
+    margin: 0;
+  }
+}

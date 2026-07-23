@@ -1,8 +1,36 @@
 @use './components/Header/header';
 @use './components/Info/info';
-@use './content/UIShell/UIShell';
-@use './content/LandingPage/landing-page';
 
-.app .cds--content {
-  margin-top: 3rem;
+// Carbon's UI Shell header is 3rem (48px) tall
+$header-height: 3rem;
+
+.app-main {
+  padding-top: $header-height; // clear the fixed header
+}
+
+.app-page {
+  padding: 2rem;
+
+  // ── Browser page ──────────────────────────────────────────
+  &--browser {
+    max-width: 480px; // card-width column
+  }
+
+  // ── Formation page ────────────────────────────────────────
+  &--formation {
+    max-width: 900px;
+  }
+
+  &__heading {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+  }
+
+  &__board {
+    margin-top: 1.5rem;
+    // Centre the 800px pitch inside whatever space is available
+    display: flex;
+    justify-content: center;
+  }
 }

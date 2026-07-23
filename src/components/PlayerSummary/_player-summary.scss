@@ -1,0 +1,28 @@
+.player-summary {
+  margin-top: 1rem;
+  min-width: 280px;
+  max-width: 340px;
+
+  &__heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #525252;
+    margin: 0 0 0.75rem;
+  }
+
+  &__text {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0 0 0.75rem;
+  }
+
+  &__source {
+    font-size: 0.75rem;
+    color: #6f6f6f;
+    margin: 0;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 0.5rem;
+  }
+}

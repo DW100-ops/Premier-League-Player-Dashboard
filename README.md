@@ -1,92 +1,88 @@
-<p align="center">
-    <a href="http://kitura.io/">
-        <img src="https://landscape.cncf.io/logos/ibm-member.svg" height="100" alt="IBM Cloud">
-    </a>
-</p>
+# Premier League Player Dashboard
 
-<p align="center">
-    <a href="https://cloud.ibm.com">
-    <img src="https://img.shields.io/badge/IBM%20Cloud-powered-blue.svg" alt="IBM Cloud">
-    </a>
-    <img src="https://img.shields.io/badge/platform-node-lightgrey.svg?style=flat" alt="platform">
-    <img src="https://img.shields.io/badge/license-Apache2-blue.svg?style=flat" alt="Apache 2">
-</p>
+A React dashboard built while learning the IBM Carbon Design System and the API-Football API.
 
-# Carbon React with Node.js
+Pulls Premier League player data for the 2023 season and displays it with a player browser and an interactive formation visualizer.
 
-React is a popular framework for creating user interfaces in modular components. In this sample application, you will create a web application using Express and React to serve web pages in Node.js, complete with standard best practices, including a health check and application metric monitoring.
+![Carbon Design System](https://img.shields.io/badge/IBM%20Carbon-Design%20System-0f62fe)
+![React](https://img.shields.io/badge/React-18-61dafb)
 
-This app contains an opinionated set of components for modern web development, including:
+---
 
-* [React](https://facebook.github.io/react/)
-* [Sass](http://sass-lang.com/) 
-* [Carbon](https://www.carbondesignsystem.com/)
-* [Create React App](https://github.com/facebook/create-react-app)
+## What it does
 
-### Deploying 
+**Player Browser** — select any player from a dropdown to see their photo, stats (position, age, nationality, club, form rating), and a plain-English summary generated from the dataset.
 
-After you have created a new git repo from this git template, remember to rename the project.
-Edit `package.json` and change the default name to the name you used to create the template.
+**Team Formation** — click "Generate Random Team" to pick 11 players at random and display them on a regulation-proportion football pitch in a 4-4-2 formation.
 
-Make sure you are logged into the IBM Cloud using the IBM Cloud CLI and have access 
-to you development cluster. If you are using OpenShift make sure you have logged into OpenShift CLI on the command line.
+---
 
-```$bash
-npm install --location=global @ibmgaragecloud/cloud-native-toolkit-cli
-```
+## Tech used
 
-Use the IBM Garage for Cloud CLI to register the GIT Repo with Tekton or Jenkins, using `--tekton` flag if using Tekton:
+- [React 18](https://react.dev/)
+- [IBM Carbon Design System](https://carbondesignsystem.com/) — UI components and dark header shell
+- [API-Football](https://www.api-football.com/) — player and statistics data (free tier, 2023 season)
+- Node.js built-in `fetch` for the data fetch script
+- `dotenv` for API key management
+- SVG for the pitch markings
 
-```$bash
-oc sync <project> [--tekton]
-oc pipeline
-```
+---
 
-Ensure you have the Cloud-Native Toolkit installed in your cluster to make this method of pipeline registry quick and easy [Cloud-Native Toolkit](https://cloudnativetoolkit.dev/)
+## Running locally
 
-#### Native Application Development
+### 1. Get an API key
 
-Install the latest [Node.js](https://nodejs.org/en/download/) 6+ LTS version.
+Sign up for a free account at [api-football.com](https://www.api-football.com/) and copy your key.
 
-Once the Node toolchain has been installed, you can download the project dependencies with:
+### 2. Set up your environment
 
 ```bash
-npm install -g yarn
-yarn install
+cp .env.example .env
 ```
 
-##### Local development
+Edit `.env` and replace `your_api_key_here` with your real key.
 
-To run application for local development and get live updates on code changes:
+### 3. Fetch player data
 
-```sh
+```bash
+node scripts/fetchPlayers.js
+```
+
+This downloads 2023 Premier League player data from 6 top clubs and saves it to `src/data/players.json`.
+
+### 4. Start the app
+
+```bash
 yarn start:dev
 ```
 
-##### Test
+Open [http://localhost:3000](http://localhost:3000).
 
-To run unit tests:
+---
 
-```sh
-yarn test
+## Project structure
+
+```
+src/
+  components/
+    FormationBoard/   # SVG football pitch + player pins
+    PlayerCard/       # Stat tile for a selected player
+    PlayerSelect/     # Carbon dropdown listing all players
+    PlayerSummary/    # Plain-English summary from dataset fields
+  data/
+    players.json      # Pre-fetched player data (committed)
+  utils/
+    teamGenerator.js  # Fisher-Yates shuffle, picks 11 random players
+scripts/
+  fetchPlayers.js     # One-off Node script — fetches and saves player data
+server/
+  server.js           # Static file server for production build
 ```
 
-##### Run production build
+---
 
-To try a production build, run:
+## Notes
 
-```sh
-yarn build
-yarn start
-```
-
-## Next Steps
-
-* Learn more about augmenting your Node.js applications on IBM Cloud with the [Node Programming Guide](https://cloud.ibm.com/docs/node?topic=nodejs-getting-started).
-* Explore other [sample applications](https://cloud.ibm.com/developer/appservice/starter-kits) on IBM Cloud.
-
-## License
-
-This sample application is licensed under the Apache License, Version 2. Separate third-party code objects invoked within this code pattern are licensed by their respective providers pursuant to their own separate licenses. Contributions are subject to the [Developer Certificate of Origin, Version 1.1](https://developercertificate.org/) and the [Apache License, Version 2](https://www.apache.org/licenses/LICENSE-2.0.txt).
-
-[Apache License FAQ](https://www.apache.org/foundation/license-faq.html#WhatDoesItMEAN)
+- The free API-Football plan returns 20 players per page. The fetch script queries 6 teams and deduplicates by name.
+- `.env` is gitignored. Never commit your API key.
+- The deployed app reads from the committed `players.json` — it makes no API calls at runtime.
