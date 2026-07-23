@@ -1,5 +1,9 @@
 # Premier League Player Dashboard
 
+## Live Demo
+
+https://premier-league-player-dashboard.vercel.app
+
 A React dashboard built while learning the IBM Carbon Design System and the API-Football API.
 
 Pulls Premier League player data for the 2023 season and displays it with a player browser and an interactive formation visualizer.
